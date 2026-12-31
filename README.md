@@ -507,7 +507,7 @@ The order's Bitcoin tab and the order's notes say what went wrong, in plain word
 
 ## Development
 
-The checks need the .NET SDK of `global.json` (10.0.404), git, curl and Python 3; the end-to-end
+The checks need the .NET SDK of `global.json` (10.0.405), git, curl and Python 3; the end-to-end
 test, Docker.
 
 ```shell
@@ -576,7 +576,7 @@ e2e/run.sh         # the end-to-end test, with Docker
   pins another `NBitcoin.Secp256k1` takes it the same way (`import secp256k1 <clone> <tag>`).
 - **Dependencies.** The module references no package: Smartstore brings its framework, and the
   SDK, NBitcoin.Secp256k1 and the QR code generator are compiled from their pinned sources. The
-  tests use NUnit 5.0.0, NUnit3TestAdapter 6.3.1, Microsoft.NET.Test.Sdk 18.12.0 and Moq 4.21.0,
+  tests use NUnit 5.0.0, NUnit3TestAdapter 6.4.0, Microsoft.NET.Test.Sdk 18.13.0 and Moq 4.21.0,
   and Smartstore 6.4.0's own Microsoft.Extensions.DependencyModel 10.0.8, pinned in
   `Directory.Packages.props` and the lockfiles. Dependabot proposes the updates of the actions, of
   the tests' packages and of the .NET SDK, a week after each release, one pull request per
