@@ -64,9 +64,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The SDK of global.json, exactly (Dependabot updates that file alone).
+      - name: The SDK version of global.json
+        id: sdk
+        run: |
+          version="$(jq -er .sdk.version global.json)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.404
+          dotnet-version: ${{ steps.sdk.outputs.version }}
       - name: Smartstore 6.4.0's assemblies
         run: scripts/smartstore.sh
       - name: The pinned copies (sdk/, vendor/)

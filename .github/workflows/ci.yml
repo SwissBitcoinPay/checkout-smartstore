@@ -32,10 +32,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # The SDK of global.json, exactly. No cache.
+      # The SDK of global.json, exactly (Dependabot updates that file alone). No cache.
+      - name: The SDK version of global.json
+        id: sdk
+        run: |
+          version="$(jq -er .sdk.version global.json)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.404
+          dotnet-version: ${{ steps.sdk.outputs.version }}
       - name: Where .NET is
         run: |
           command -v dotnet
@@ -85,9 +90,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The SDK of global.json, exactly (Dependabot updates that file alone).
+      - name: The SDK version of global.json
+        id: sdk
+        run: |
+          version="$(jq -er .sdk.version global.json)"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          dotnet-version: 10.0.404
+          dotnet-version: ${{ steps.sdk.outputs.version }}
       # Builds the module's package and the test-only fake (from the lockfiles, locked mode),
       # installs them in Smartstore's official image (pinned digest) on SQLite, and does what a
       # merchant and a customer do (e2e/drive.py); removes its container.
