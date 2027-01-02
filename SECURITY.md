@@ -21,9 +21,9 @@ funds or keys.
   one twice, show or accept a wrong invoice, open a payment page without its secret, leak the
   integration key, or have the shop's server reach another host than those the SDK names.
 - A flaw of the SDK it embeds goes to
-  [checkout-dotnet](https://github.com/sattleme/checkout-dotnet/security), and one of the protocol
+  [checkout-dotnet](https://github.com/SwissBitcoinPay/checkout-dotnet/security), and one of the protocol
   itself (a rule of `SPEC.md` that, followed as written, is unsafe) to
-  [checkout-spec](https://github.com/sattleme/checkout-spec/security), through the same channels.
+  [checkout-spec](https://github.com/SwissBitcoinPay/checkout-spec/security), through the same channels.
 
 We will acknowledge your report, keep you informed, and credit you when the fix is published,
 unless you prefer otherwise.

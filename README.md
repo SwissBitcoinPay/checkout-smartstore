@@ -3,7 +3,7 @@
 A payment module for [Smartstore](https://github.com/smartstore/Smartstore): customers pay their
 orders in bitcoin, in Lightning or on-chain, and the bitcoin goes straight to the merchant's
 [sattle.me](https://sattle.me) wallet. It is built on the sattle.me checkout SDK for .NET,
-`Sattleme.Checkout` ([source](https://github.com/sattleme/checkout-dotnet)), which makes and checks
+`Sattleme.Checkout` ([source](https://github.com/SwissBitcoinPay/checkout-dotnet)), which makes and checks
 the invoices: no sattle.me server, no API key of a third party, and the integration key can make
 invoices that pay the merchant, never spend the funds.
 
@@ -28,7 +28,7 @@ invoices that pay the merchant, never spend the funds.
    confirms the order. Smartstore places it, its payment **pending**.
 2. Once Smartstore has stored the order, the module asks the SDK for its invoice: a Lightning
    invoice, a deposit address of the merchant's wallet, or both, depending on the amount (see
-   [the SDK](https://github.com/sattleme/checkout-dotnet#on-chain-payments)). Smartstore then
+   [the SDK](https://github.com/SwissBitcoinPay/checkout-dotnet#on-chain-payments)). Smartstore then
    sends the customer to the module's payment page, in the shop's design and language (a
    redirection payment method: `PostProcessPaymentAsync` gives the page's address, as Smartstore's
    documentation describes them). It shows one QR code of the invoice (BIP-21 with `lightning=`,
@@ -93,7 +93,7 @@ not convert).
 
   Every request, and the handshake of each WebSocket, says `User-Agent: sattleme-Checkout/1`, and
   goes through the server's system proxy when it has one (.NET's default). See the SDK's
-  [Outbound requests](https://github.com/sattleme/checkout-dotnet#outbound-requests).
+  [Outbound requests](https://github.com/SwissBitcoinPay/checkout-dotnet#outbound-requests).
 
 ### Smartstore's APIs the module uses
 
@@ -124,7 +124,7 @@ The module is distributed as a GitHub release of this repository: a package
 `Modules/Sattleme.Bitcoin/`, named as Smartstore's packager names a module's package), and its
 `SHA256SUMS`.
 
-1. Download the package of the latest [release](https://github.com/sattleme/checkout-smartstore/releases),
+1. Download the package of the latest [release](https://github.com/SwissBitcoinPay/checkout-smartstore/releases),
    and check it: `sha256sum --check SHA256SUMS`.
 2. In Smartstore, **Admin → Plugins → Manage plugins → Upload plugin**, and choose the package
    (who may upload plugins). Smartstore extracts it into `Modules/Sattleme.Bitcoin/`.
@@ -361,14 +361,14 @@ payment is not run again: its log says what failed.
   checks TLS, but a name may still lead to an address of your own network: if your Smartstore
   server sits in a network with services of its own, restrict what it can reach to public
   addresses (see the SDK's
-  [Outbound requests](https://github.com/sattleme/checkout-dotnet#outbound-requests)). The
+  [Outbound requests](https://github.com/SwissBitcoinPay/checkout-dotnet#outbound-requests)). The
   merchant's Bitcoin node has a rule of its own: `https`, or plain `http` to a host of a local
   network (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, a name under `.local`), an
   IPv4 address allowed, never `localhost` nor 127.0.0.0/8; GET requests only, at mempool.space's
   paths. What it shows decides whether an order is paid, as mempool.space's does: a node on a
   local network is reachable only by a shop on that network, and over `http` it is as safe as
   that network (the SDK's
-  [The merchant's Bitcoin node](https://github.com/sattleme/checkout-dotnet#the-merchants-bitcoin-node)).
+  [The merchant's Bitcoin node](https://github.com/SwissBitcoinPay/checkout-dotnet#the-merchants-bitcoin-node)).
 - Report a vulnerability privately: see [SECURITY.md](SECURITY.md).
 
 ## The SDK in the module, isolated
@@ -404,7 +404,7 @@ end-to-end test runs them in Smartstore, where the SDK is loaded into the module
   confirmations, the transactions, the proof of payment). No name, no email, no IP address: the
   customer's are Smartstore's own.
 - **What the Smartstore server sends**, and to whom (the SDK's
-  [What `CreateInvoiceAsync` does](https://github.com/sattleme/checkout-dotnet#what-createinvoiceasync-does)):
+  [What `CreateInvoiceAsync` does](https://github.com/SwissBitcoinPay/checkout-dotnet#what-createinvoiceasync-does)):
   - the merchant's **Nostr relays**, encrypted for the merchant (NIP-44): each invoice, with its
     price and its note (the store's name and the order's number), which the merchant's app shows;
   - the merchant's **Lightning address** (breez.tips for a sattle.me account): asked for each
@@ -452,7 +452,7 @@ end-to-end test runs them in Smartstore, where the SDK is loaded into the module
   the merchant's own network is reachable only by a Smartstore server on that network.
 - **An underpayment accepted, read late.** `expired` is final for the module as soon as the SDK
   reports it. In one rare case the specification names
-  ([SPEC.md §3](https://github.com/sattleme/checkout-spec/blob/1bd7966d0cff77c2538c00e8929b65f0796d9220/SPEC.md#3-data-model)),
+  ([SPEC.md §3](https://github.com/SwissBitcoinPay/checkout-spec/blob/1bd7966d0cff77c2538c00e8929b65f0796d9220/SPEC.md#3-data-model)),
   the merchant accepted an underpaid order in the sattle.me app, but a relay holding that
   acceptance failed at the check after the invoice's end: the SDK then reports `expired`, and the
   shop shows the order as ended underpaid, its payment pending (or the order cancelled), although
@@ -562,7 +562,7 @@ e2e/run.sh         # the end-to-end test, with Docker
 - **The CI** (`.github/workflows/ci.yml`) runs `scripts/check.sh`'s steps, and the end-to-end
   test, on GitHub-hosted runners.
 - **The pinned copies.** `sdk/` holds the SDK's own files at a commit of
-  [checkout-dotnet](https://github.com/sattleme/checkout-dotnet) (the project, its sources, and the
+  [checkout-dotnet](https://github.com/SwissBitcoinPay/checkout-dotnet) (the project, its sources, and the
   vectors the tests run), unchanged, with `sdk/PIN.json` (the repository, the commit, the version,
   each file's SHA-256); `vendor/` holds NBitcoin.Secp256k1's and the QR code generator's the same
   way. To take a new version of the SDK, from a clone of checkout-dotnet:
