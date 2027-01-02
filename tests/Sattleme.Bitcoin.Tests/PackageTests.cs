@@ -50,7 +50,7 @@ public sealed class PackageTests
     {
         using var document = JsonDocument.Parse(File.ReadAllText(Repository.File("sdk", "PIN.json")));
         var pin = document.RootElement;
-        Assert.That(pin.GetProperty("repository").GetString(), Is.EqualTo("https://github.com/sattleme/checkout-dotnet"));
+        Assert.That(pin.GetProperty("repository").GetString(), Is.EqualTo("https://github.com/SwissBitcoinPay/checkout-dotnet"));
         Assert.That(pin.GetProperty("commit").GetString(), Does.Match("^[0-9a-f]{40}$"));
         Assert.That(pin.GetProperty("version").GetString(), Is.EqualTo("1.0.0"));
         Assert.That(pin.GetProperty("files").EnumerateObject().Count(), Is.GreaterThan(40));

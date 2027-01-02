@@ -51,7 +51,7 @@ public static class Pins
     public static PinDefinition Sdk { get; } = new(
         "sdk",
         "sdk",
-        "https://github.com/sattleme/checkout-dotnet",
+        "https://github.com/SwissBitcoinPay/checkout-dotnet",
         "HEAD",
         "src/Sattleme.Checkout/Sattleme.Checkout.csproj",
         "<Version>([^<]+)</Version>",
